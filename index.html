@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LeadPredictor</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <main class="app">
+    <div class="app__side">
+      <h1 class="logo">
+        <svg class="logo__icon" viewBox="0 0 35 36" aria-hidden="true">
+          <rect width="35" height="36" rx="6" fill="#c5ccd7"/>
+          <path d="M5 8h25q1 0 1 1v3.500L21.500 24v6.300L13.800 33v-9L4 12.500V9q0-1 1-1z" fill="#526276"/>
+        </svg>
+        <span class="logo__text"><b>Lead</b>Predictor</span>
+      </h1>
+
+      <form class="panel sidebar" id="settings" autocomplete="off">
+        <div class="field field--select">
+          <label for="language" data-i18n="language">Language</label>
+          <div class="control control--select">
+            <img class="control__flag" id="flag" src="img/flag-us.svg" alt="">
+            <select id="language">
+              <option value="en">English</option>
+              <option value="bg">Български</option>
+            </select>
+            <svg class="control__chevrons" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 5.5l3-3 3 3M2 10.500l3 3 3-3"/></svg>
+          </div>
+        </div>
+
+        <div class="field field--select">
+          <label for="currency" data-i18n="currency">Currency</label>
+          <div class="control control--select">
+            <select id="currency">
+              <option value="USD" data-i18n="usd">$ US Dollar</option>
+              <option value="EUR" data-i18n="eur">€ Euro</option>
+              <option value="GBP" data-i18n="gbp">£ British Pound</option>
+            </select>
+            <svg class="control__chevrons" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 5.5l3-3 3 3M2 10.500l3 3 3-3"/></svg>
+          </div>
+        </div>
+
+        <div class="field field--date">
+          <label for="start" data-i18n="start">Campaign Start</label>
+          <div class="control control--date">
+            <input type="date" id="start" value="2026-05-08">
+            <span class="control__date" aria-hidden="true"></span>
+            <svg class="control__calendar" viewBox="0 0 12 13" aria-hidden="true"><path d="M1 2.500h10v9.500H1zM1 4.500h10M1 3.500h10M3.500 0v2M8.500 0v2"/></svg>
+          </div>
+        </div>
+
+        <div class="field field--date field--end">
+          <label for="end" data-i18n="end">Campaign End</label>
+          <div class="control control--date">
+            <input type="date" id="end" value="2026-11-04">
+            <span class="control__date" aria-hidden="true"></span>
+            <svg class="control__calendar" viewBox="0 0 12 13" aria-hidden="true"><path d="M1 2.500h10v9.500H1zM1 4.500h10M1 3.500h10M3.500 0v2M8.500 0v2"/></svg>
+          </div>
+        </div>
+
+        <div class="field field--revenue">
+          <label for="revenue" data-i18n="revenue">Total Revenue</label>
+          <div class="control control--money">
+            <span class="control__symbol">$</span>
+            <input type="number" id="revenue" value="10000" min="0" step="any" inputmode="decimal">
+          </div>
+        </div>
+
+        <div class="field field--order">
+          <label for="order" data-i18n="order">Avg. Order Value</label>
+          <div class="control control--money">
+            <span class="control__symbol">$</span>
+            <input type="number" id="order" value="1000" min="0" step="any" inputmode="decimal">
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <div class="app__main">
+      <section class="panel results">
+        <div class="chart">
+          <svg id="chart" viewBox="0 0 541 416" role="group" aria-label="Monthly funnel chart"></svg>
+          <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+        </div>
+
+        <div class="stats" aria-live="polite">
+          <article class="stat stat--prospects" id="prospects">
+            <header class="stat__header">
+              <span class="stat__icon">
+                <svg viewBox="0 0 18 16" aria-hidden="true"><path d="M1 2q0-1.500 1.500-1.500h4L9 2.500h5.500Q16 2.500 16 4v1.500H1zM1 7.500h16V14q0 1.500-1.500 1.500h-13Q1 15.500 1 14z"/></svg>
+              </span>
+              <h2 class="stat__title" data-i18n="prospects">Prospects</h2>
+              <span class="stat__percent">100%</span>
+            </header>
+            <p class="stat__value">125</p>
+            <div class="stat__bar"><span></span></div>
+          </article>
+
+          <article class="stat stat--leads" id="leads">
+            <header class="stat__header">
+              <span class="stat__icon">
+                <svg viewBox="0 0 18 16" aria-hidden="true"><circle cx="9" cy="3.800" r="3.300"/><path d="M2 12.500C2 9.800 5 8.300 9 8.300s7 1.500 7 4.200S13 16 9 16s-7-.800-7-3.500z"/></svg>
+              </span>
+              <h2 class="stat__title" data-i18n="leads">Leads</h2>
+              <span class="stat__percent">20%</span>
+            </header>
+            <p class="stat__value">25</p>
+            <div class="stat__bar"><span></span></div>
+          </article>
+
+          <article class="stat stat--customers" id="customers">
+            <header class="stat__header">
+              <span class="stat__icon">
+                <svg viewBox="0 0 18 16" aria-hidden="true"><path d="M4 0h10v1.500h3.500V4q-.500 3.500-4.500 4.500-1 1.500-2.500 2V13l3 1.500V16h-9v-1.500l3-1.500v-2.500q-1.500-.500-2.500-2Q1 7.500.500 4V1.500H4zM2 3v1q.400 1.800 2.300 2.600Q4 5 4 3zm12 0q0 2-.300 3.600Q15.600 5.800 16 4V3z"/></svg>
+              </span>
+              <h2 class="stat__title" data-i18n="customers">Customers</h2>
+              <span class="stat__percent">8%</span>
+            </header>
+            <p class="stat__value">10</p>
+            <div class="stat__bar"><span></span></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel rates">
+        <div class="rate">
+          <label for="leadRate" data-i18n="leadRate">Lead Response Rate</label>
+          <div class="slider">
+            <span class="slider__fill"></span>
+            <span class="slider__thumb"></span>
+            <input type="range" id="leadRate" min="0" max="100" step="1" value="40">
+          </div>
+          <output for="leadRate">40.00%</output>
+        </div>
+
+        <div class="rate">
+          <label for="prospectRate" data-i18n="prospectRate">Prospect Response Rate</label>
+          <div class="slider">
+            <span class="slider__fill"></span>
+            <span class="slider__thumb"></span>
+            <input type="range" id="prospectRate" min="0" max="100" step="1" value="20">
+          </div>
+          <output for="prospectRate">20.00%</output>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/calculator.js"></script>
+  <script src="js/chart.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
